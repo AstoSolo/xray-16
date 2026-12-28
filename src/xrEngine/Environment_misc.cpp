@@ -243,7 +243,8 @@ void CEnvAmbient::load(
             m_effects[k] = create_effect(effects_config, _GetItem(effs, k, tmp));
     }
 
-    R_ASSERT(!m_sound_channels.empty() || !m_effects.empty());
+    //R_ASSERT(!m_sound_channels.empty() || !m_effects.empty());
+    //Dead Air: "empty or silent" ambient are allowed
 }
 
 //-----------------------------------------------------------------------------

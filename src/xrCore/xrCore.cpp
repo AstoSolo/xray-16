@@ -169,6 +169,7 @@ void xrCore::PrintBuildInfo()
         strconcat(buf, buf, " (built by ", builder, ")"); // " (built by builder)"
 
     Log(buf); // "%s build %s from commit[%s] branch[%s] (built by %s)"
+    Msg("* Dead Air x64 port by %s", "AstoSolo");
 }
 
 void xrCore::Initialize(pcstr _ApplicationName, pcstr commandLine, bool init_fs, pcstr fs_fname, bool plugin)
