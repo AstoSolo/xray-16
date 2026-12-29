@@ -942,6 +942,8 @@ public:
     void SetActorRunCoef(float run_coef);
     float GetActorRunBackCoef() const;
     void SetActorRunBackCoef(float run_back_coef);
+    void SetRadiationDetector(bool enabled);
+    float GetRadiationDetector() const;
 
     void SetCharacterIcon(pcstr iconName);
     //-Alundaio

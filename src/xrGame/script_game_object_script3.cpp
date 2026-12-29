@@ -594,6 +594,9 @@ luabind::class_<CScriptGameObject>& script_register_game_object2(luabind::class_
         .def("set_actor_run_coef", &CScriptGameObject::SetActorRunCoef)
         .def("get_actor_runback_coef", &CScriptGameObject::GetActorRunBackCoef)
         .def("set_actor_runback_coef", &CScriptGameObject::SetActorRunBackCoef)
+
+        .def("set_radiation_detector", &CScriptGameObject::SetRadiationDetector)
+        .def("set_radiation_detector", &CScriptGameObject::GetRadiationDetector)
         //-AVO
 
         ;

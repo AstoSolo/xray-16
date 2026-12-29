@@ -46,6 +46,8 @@
 #include "doors_door.h"
 #include "Torch.h"
 #include "PhysicObject.h"
+#include "ui/UIMainIngameWnd.h"
+#include "ui/UIHudStatesWnd.h"
 //Alundaio
 #include "inventory_upgrade_manager.h"
 #include "inventory_upgrade_root.h"
@@ -2229,6 +2231,28 @@ void CScriptGameObject::SetActorRunBackCoef(float run_back_coef)
     }
     pActor->m_fRunBackFactor = run_back_coef;
 }
+
+void CScriptGameObject::SetRadiationDetector(bool enabled)
+{
+    CActor* actor = smart_cast<CActor*>(&object());
+    if (!actor || !CurrentGameUI() || !CurrentGameUI()->UIMainIngameWnd)
+        return;
+
+    CUIHudStatesWnd* hud_states = CurrentGameUI()->UIMainIngameWnd->get_hud_states();
+    if (hud_states)
+        hud_states->set_radiation_detector(enabled);
+}
+
+float CScriptGameObject::GetRadiationDetector() const
+{
+    CActor* actor = smart_cast<CActor*>(&object());
+    if (!actor || !CurrentGameUI() || !CurrentGameUI()->UIMainIngameWnd)
+        return 0.0f;
+
+    CUIHudStatesWnd* hud_states = CurrentGameUI()->UIMainIngameWnd->get_hud_states();
+    return hud_states ? hud_states->get_radiation_detector() : 0.0f;
+}
+
 
 void CScriptGameObject::SetCharacterIcon(pcstr iconName)
 {
