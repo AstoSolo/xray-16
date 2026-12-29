@@ -81,7 +81,7 @@ private:
     std::bitset<it_max> m_cur_state_LA;
     bool m_b_force_update;
     bool m_radiation_detector_enabled{};
-    float m_ratiation_detector{};
+    float m_radiation_detector{};
 
 public:
     CUIHudStatesWnd();
