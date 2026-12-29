@@ -56,6 +56,7 @@ enum ECallbackType : u32
 
     //Alundaio: added defines
     eActorHudAnimationEnd,
+    eTakeItemFromGround,
 
     //AVO: custom callbacks
     // Inventory

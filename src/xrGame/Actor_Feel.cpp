@@ -17,6 +17,8 @@
 #include "clsid_game.h"
 #include "HUDManager.h"
 
+#include "xrScriptEngine/script_callback_ex.h"
+
 #define PICKUP_INFO_COLOR 0xFFDDDDDD
 
 void CActor::feel_touch_new(IGameObject* O)
@@ -232,6 +234,8 @@ void CActor::PickupModeUpdate_COD()
         CGameObject* pUsableObject = smart_cast<CGameObject*>(pNearestItem);
         if (pUsableObject && (!m_pUsableObject))
             pUsableObject->use(this);
+
+        callback(GameObject::eTakeItemFromGround)(pNearestItem->object().lua_game_object());
 
         //подбирание объекта
         Game().SendPickUpEvent(ID(), pNearestItem->object().ID());
